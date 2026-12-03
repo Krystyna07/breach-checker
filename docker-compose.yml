@@ -23,6 +23,14 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    tmpfs:
+      - /tmp                       # katalog tymczasowy w pamięci RAM
+    read_only: true               # system plików kontenera tylko do odczytu
+    cap_drop:
+      - ALL                       # odebranie wszystkich uprawnień jądra (capabilities)
+    security_opt:
+      - no-new-privileges:true    # proces nie może zyskać uprawnień (np. przez setuid)
+
   db:
     image: postgres:16-alpine
     environment:
