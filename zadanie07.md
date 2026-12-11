@@ -532,3 +532,11 @@ Każda instrukcja Dockerfile tworzy nową, stałą wartwę obrazu, więc RUN rm 
 
 # ZADANIE DODATKOWE
 
+Przygotuj wariant obrazu backendu na obrazie distroless - gcr.io/distroless/python3-debian13:nonroot. Obrazy distroless zawierają tylko interpreter Pythona i biblioteki systemowe, bez powłoki, menedżera pakietów i podstawowych poleceń, a wariant nonroot działa domyślnie jako użytkownik bez uprawnień root. Tu multi-stage jest konieczny: biblioteki trzeba zainstalować w etapie z pip, a do obrazu distroless skopiować tylko wynik. Wskazówki:
+
+distroless debian13 zawiera Pythona 3.13 - etap instalacji musi używać tej samej wersji (python:3.13-slim),
+
+biblioteki zainstaluj do osobnego katalogu (pip install --target /deps ...) i skopiuj go do obrazu końcowego, ustawiając PYTHONPATH,
+obraz ma ustawiony ENTRYPOINT na interpreter Pythona - gunicorna uruchomisz jako moduł: CMD ["-m", "gunicorn", ...],
+healthcheck w docker-compose.yml uruchamia python - sprawdź, jak nazywa się interpreter w tym obrazie.
+Porównaj z obrazem :prod: rozmiar, wynik skanu Trivy i to, co da się zrobić w działającym kontenerze (docker compose exec backend sh, id, ls). Odpowiedz: jak diagnozować problem w kontenerze bez powłoki (wskazówka: docker compose logs, docker inspect, docker cp) i czy warto przenieść na distroless cały projekt.
