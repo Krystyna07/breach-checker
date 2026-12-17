@@ -20,13 +20,14 @@ Odp. Bo w jednym zastosowano "COPY --from=lint /site/ /usr/share/nginx/html/" (t
 
 odnośnik do uruchomienia z nieudanym verify i pominiętym (skipped) promote, odnośnik do następnego, zielonego uruchomienia oraz 2-3 zdania: na co wskazywał latest backendu po nieudanym uruchomieniu i dlaczego to ważne dla kogoś, kto pobiera obraz bez podawania tagu.
 
-- Uruchomienie z nieudanym `verify` i pominiętym (`skipped`) `promote` (commit `53b36f8` z `--bind 127.0.0.1:5000`): https://github.com/Krystyna07/breach-checker/actions/runs/48503908484
-- Następne, zielone uruchomienie z udanym `verify` i `promote` (commit `54f331e` z przywróconym `0.0.0.0:5000`): https://github.com/Krystyna07/breach-checker/actions/runs/48504623348
+Dla pierwszego - test dymnyL:curl: 
+(22) The requested URL returned error: 502
+Error: Process completed with exit code 22.
 
-Odp.: Po nieudanym uruchomieniu tag `latest` backendu nadal wskazywał na poprzedni, ostatni zweryfikowany i działający obraz z commita `b22c88e` (`sha256:204b41548365c1aee30334bb0292ebd07fbcb805ad48fb7f7cb5a8137c81d0fa`), ponieważ zepsuty obraz otrzymał wyłącznie tag skrótu commita, a job `promote` został pominięty. Jest to kluczowe dla każdego, kto pobiera obraz bez podawania tagu (Docker domyślnie sięga wtedy po `:latest`), ponieważ gwarantuje, że nie pobierze przypadkowo niesprawnej, niezweryfikowanej wersji aplikacji. Dopiero po przywróceniu poprawnej konfiguracji i przejściu jobu `verify` w kolejnym uruchomieniu `promote` bezpiecznie przesunął tag `latest` na nowy obraz.
+Dla drugiego - działa:
 
 
-
+Odp. latest zaczyna wskazywać na uszkodzony (niedziałający) obraz lub pozostaje przy poprzedniej, nieaktualnej wersji. Jets to ważne dla kogoś kto nie zna tagu więc nie zna tej aktualnej wersji
 
 #zadanie 3
 
